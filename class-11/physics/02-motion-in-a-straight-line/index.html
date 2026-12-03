@@ -2125,7 +2125,7 @@ function autoTargets(n,d){var k=[].slice.call(n.children).filter(function(c){ret
   return k}
 slides.forEach(function(s){
   if(slideFrags(s).length||s.hasAttribute('data-noauto'))return;
-  if(s.querySelector('input,select,button,canvas'))return;
+  if(s.getAttribute('data-init')||s.querySelector('input,select,button,canvas'))return;
   var b=s.querySelector('.sh-body');if(!b)return;
   var t=autoTargets(b,0);if(t.length<2||t.length>9)return;
   t.forEach(function(e,i){e.setAttribute('data-f',String(i+1))})});
@@ -2789,7 +2789,7 @@ B('x9',[['a','a',0,10,1,2],['f','f',10,40,2,20],['b','b',0,4,1,1]],function(v){v
 B('x19',[['n','n',.5,2,.5,1],['x','x',.5,3,.5,1]],function(v){var b=1,a=-2*v.n*b*b*Math.pow(v.x,-4*v.n-1);return {title:'v = βx^(−2n),  β = 1',bars:[['v',Math.pow(v.x,-2*v.n),'g',g(Math.pow(v.x,-2*v.n))],['a = v dv/dx',a,'y',g(a)]],out:'a = v dv/dx = <b>−2nβ² x^(−4n−1)</b>.'}});
 /* uniform acceleration */
 B('t2',[['t','time t (s)',1,10,1,2]],function(v){var s=.5*10*v.t*v.t;return {title:'from rest: s = ½at²  (a = 10)',bars:[['t',v.t,'s',v.t+' s'],['s',s,'y',g(s)+' m']],out:'s ∝ t²: double the time ⇒ <b>4×</b> the distance (S₂ = 4S₁).'}});
-B('t34',[['u','u (m/s)',0,20,2,10],['v','v (m/s)',20,40,2,20],['s','s (m)',50,200,5,135]],function(v){var a=(v.v*v.v-v.u*v.u)/(2*v.s),t=(v.v-v.u)/a;return {title:'a = (v² − u²)/2s,   t = (v − u)/a',bars:[['a (m/s²)',a,'g',g(a)],['t (s)',t,'y',g(t)+' s']],out:'u = 10, v = 20, s = 135 ⇒ a = 10/9, <b>t = 9 s</b>.'}});
+B('t34',[['u','u (m/s)',0,18,2,10],['v','v (m/s)',20,40,2,20],['s','s (m)',50,200,5,135]],function(v){var a=(v.v*v.v-v.u*v.u)/(2*v.s),t=(v.v-v.u)/a;return {title:'a = (v² − u²)/2s,   t = (v − u)/a',bars:[['a (m/s²)',a,'g',g(a)],['t (s)',t,'y',g(t)+' s']],out:'u = 10, v = 20, s = 135 ⇒ a = 10/9, <b>t = 9 s</b>.'}});
 B('t35',[['a','a (m/s²)',1,6,.5,1.33],['n','n-th second',1,6,1,3]],function(v){var s=v.a*(2*v.n-1)/2;return {title:'s_n = a(2n − 1)/2  (from rest)',bars:[['s_n',s,'y',g(s)+' m']],out:'a = 4/3, n = 3 ⇒ s₃ = (4/3)(5)/2 = <b>10/3 m</b>.'}});
 B('t42',[['v','speed (km/h)',36,180,12,144],['t','time (s)',5,30,5,20]],function(v){var u=v.v/3.6,s=.5*u*v.t;return {title:'s = ½(u + v)t  with v in m/s',bars:[['v (m/s)',u,'g',g(u)],['s (m)',s,'y',g(s)+' m']],out:'144 km/h = 40 m/s ⇒ s = ½(40)(20) = <b>400 m</b>.'}});
 B('t45',[['al','α',.5,3,.5,2],['be','β',.5,3,.5,1],['t','t (s)',3,12,1,6]],function(v){var m=v.al*v.be*v.t/(v.al+v.be);return {title:'peak speed of accelerate–brake run',bars:[['t₁ = v/α',m/v.al,'s',g(m/v.al)+' s'],['t₂ = v/β',m/v.be,'s',g(m/v.be)+' s'],['v_max',m,'y',g(m)+' m/s']],out:'v/α + v/β = t ⇒ <b>v = αβt/(α + β)</b>.'}});

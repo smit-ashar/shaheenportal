@@ -2067,7 +2067,7 @@ function autoTargets(n,d){var k=[].slice.call(n.children).filter(function(c){ret
   return k}
 slides.forEach(function(s){
   if(slideFrags(s).length||s.hasAttribute('data-noauto'))return;
-  if(s.querySelector('input,select,button,canvas'))return;
+  if(s.getAttribute('data-init')||s.querySelector('input,select,button,canvas'))return;
   var b=s.querySelector('.sh-body');if(!b)return;
   var t=autoTargets(b,0);if(t.length<2||t.length>9)return;
   t.forEach(function(e,i){e.setAttribute('data-f',String(i+1))})});
@@ -3076,7 +3076,7 @@ B('slab',[['K','K of the slab (W/m·K)',.5,3,.01,1.24]],function(v){var H=v.K*.3
 B('recast',[['r','New radius as a fraction of old',.25,1,.25,.5]],function(v){var Lf=1/(v.r*v.r),Af=v.r*v.r,H=Af/Lf;return {title:'melt and recast: volume fixed → A ∝ r², L ∝ 1/r²',bars:[['A / A₀',Af,'s',g(Af)],['L / L₀',Lf,'y',g(Lf)],['Q / Q₀ = A/L',H,'r',g(H)]],out:'r → r/2: A → ¼, L → 4× ⇒ Q → Q/16'}});
 B('rods',[['r','Radius factor r/r₀',.5,2,.5,2],['l','Length factor l/l₀',.5,2,.5,1]],function(v){var H=v.r*v.r/v.l;return {title:'rate of heat flow H ∝ A/l = r²/l',bars:[['H / H₀',H,'r',g(H)+' ×']],out:'(a) 1 · (b) 4 · (c) 2 · (d) 2 → the <b>fat, short rod</b> (r = 2r₀, l = l₀) conducts most'}});
 /* 15: Newton cooling */
-PF.cool=function(svg,u){var a=u.slider('Surroundings temperature (°C)',0,60,1,45,d);var k=.0; function d(){fresh(svg);var Ts=+a.value,TT=[[0,70],[5,60],[10,54]];L(svg,60,380,560,380,K.w,3);L(svg,60,380,60,60,K.w,3);
+PF.cool=function(svg,u){var a=u.slider('Surroundings temperature (°C)',0,50,1,45,d);var k=.0; function d(){fresh(svg);var Ts=+a.value,TT=[[0,70],[5,60],[10,54]];L(svg,60,380,560,380,K.w,3);L(svg,60,380,60,60,K.w,3);
   var X0=function(m){return 60+m*45},Y0=function(T){return 380-(T)/80*320};
   /* fit k from first interval: 70->60 in 5 min with Ts  */
   var kk=Math.log((70-Ts)/(60-Ts))/5,T10=Ts+(60-Ts)*Math.exp(-kk*5);var pts=[];for(var m=0;m<=10;m+=.5)pts.push(X0(m)+' '+Y0(Ts+(70-Ts)*Math.exp(-kk*m)));

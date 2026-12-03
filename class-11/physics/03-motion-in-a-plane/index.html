@@ -2030,7 +2030,7 @@ function autoTargets(n,d){var k=[].slice.call(n.children).filter(function(c){ret
   return k}
 slides.forEach(function(s){
   if(slideFrags(s).length||s.hasAttribute('data-noauto'))return;
-  if(s.querySelector('input,select,button,canvas'))return;
+  if(s.getAttribute('data-init')||s.querySelector('input,select,button,canvas'))return;
   var b=s.querySelector('.sh-body');if(!b)return;
   var t=autoTargets(b,0);if(t.length<2||t.length>9)return;
   t.forEach(function(e,i){e.setAttribute('data-f',String(i+1))})});
@@ -2654,7 +2654,7 @@ B('bus15',[['a','turn (°)',0,180,15,90]],function(v){var d=2*50*Math.sin(v.a*D/
 B('ball16',[['t','time since release (s)',0,4,.5,2]],function(v){var vy=10*v.t,s=Math.hypot(20,vy);return {title:'ball dropped at t = 4 s from a car at 20 m/s',bars:[['v_x',20,'y','20'],['v_y',vy,'g',g(vy)],['speed',s,'r',g(s)+' m/s']],out:'After 2 s: v_x = 20, v_y = 20 ⇒ <b>20√2 m/s</b>, a = g = 10.'}});
 B('ua',[['ux','u_x',0,5,1,2],['uy','u_y',0,5,1,3],['ax','a_x',0,.5,.1,.3],['ay','a_y',0,.5,.1,.2]],function(v){var vx=v.ux+10*v.ax,vy=v.uy+10*v.ay,s=Math.hypot(vx,vy);return {title:'v = u + a t  (t = 10 s)',bars:[['v_x',vx,'y',g(vx)],['v_y',vy,'g',g(vy)],['|v|',s,'r',g(s)]],out:'(2î+3ĵ)+(0.3î+0.2ĵ)10 = 5î + 5ĵ ⇒ <b>5√2</b>. Likewise 7î + 7ĵ ⇒ <b>7√2</b>.'}});
 B('swim',[['v','swimmer speed',10,30,5,20],['r','river speed',0,20,5,10]],function(v){var s=Math.min(1,v.r/v.v),a=Math.asin(s)/D;return {title:'shortest path: v sin θ = v_river',bars:[['θ upstream',a,'y',g(a)+'°'],['cross speed',v.v*Math.cos(Math.asin(s)),'g',g(v.v*Math.cos(Math.asin(s)))]],out:'20 sin θ = 10 ⇒ θ = <b>30° west of north</b>. For 0.5 m/s at 120° to the flow: v_w = 0.5 cos 60° = <b>0.25</b>.'}});
-B('chase',[['a','gap a',50,200,25,100],['v','v',5,20,5,10],['v1','v₁',1,8,1,6]],function(v){var t=v.a/Math.sqrt(v.v*v.v-v.v1*v.v1);return {title:'A matches B’s sideways v₁ and closes a',bars:[['closing speed',Math.sqrt(v.v*v.v-v.v1*v.v1),'g',g(Math.sqrt(v.v*v.v-v.v1*v.v1))],['t',t,'y',g(t)+' s']],out:'t = a/√(v² − v₁²)'}});
+B('chase',[['a','gap a',50,200,25,100],['v','v',10,20,5,10],['v1','v₁',1,8,1,6]],function(v){var t=v.a/Math.sqrt(v.v*v.v-v.v1*v.v1);return {title:'A matches B’s sideways v₁ and closes a',bars:[['closing speed',Math.sqrt(v.v*v.v-v.v1*v.v1),'g',g(Math.sqrt(v.v*v.v-v.v1*v.v1))],['t',t,'y',g(t)+' s']],out:'t = a/√(v² − v₁²)'}});
 B('riv',[['b','boat speed (km/h)',5,13,1,5],['r','river (km/h)',0,12,1,3]],function(v){var c=Math.sqrt(Math.max(0,v.b*v.b-v.r*v.r));return {title:'shortest path: cross speed = √(v_b² − v_r²)',bars:[['v_b',v.b,'s',v.b],['v_r',v.r,'y',v.r],['cross',c,'g',g(c)]],out:'1 km in 15 min ⇒ cross speed 4 km/h ⇒ v_r = √(25 − 16) = <b>3 km/h</b>. Also 8 across + 6 along ⇒ resultant 10.'}});
 B('top',[['u','u (m/s)',10,40,5,20],['t','θ (°)',10,80,5,60]],function(v){var vx=v.u*Math.cos(v.t*D);return {title:'speed at the top = u cos θ',bars:[['u',v.u,'s',v.u],['u cos θ',vx,'y',g(vx)+' m/s'],['v_y at top',0,'r','0']],out:'u = 20, θ = 60° ⇒ <b>10 m/s</b>. cos θ = ½ ⇒ θ = 60°.'}});
 B('Hh',[['u','u (m/s)',50,400,10,280],['t','θ (°)',10,80,5,30]],function(v){var H=Math.pow(v.u*Math.sin(v.t*D),2)/(2*9.8);return {title:'H = u² sin²θ / 2g',bars:[['H',H,'y',g(H)+' m']],out:'(280 × 0.5)²/19.6 = <b>1000 m</b>.'}});
